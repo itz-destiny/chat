@@ -1,26 +1,7 @@
 'use server';
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-
-export const ChatMessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.string(),
-});
-export type ChatMessage = z.infer<typeof ChatMessageSchema>;
-
-export const ChatHistorySchema = z.array(ChatMessageSchema);
-
-const ChatInputSchema = z.object({
-  history: ChatHistorySchema.describe('The conversation history.'),
-  message: z.string().describe('The latest user message.'),
-});
-type ChatInput = z.infer<typeof ChatInputSchema>;
-
-const ChatOutputSchema = z.object({
-  response: z.string().describe("The AI's response."),
-});
-type ChatOutput = z.infer<typeof ChatOutputSchema>;
+import { ChatInputSchema, ChatOutputSchema, type ChatInput, type ChatOutput } from '@/ai/flows/schemas';
 
 const prompt = ai.definePrompt(
   {

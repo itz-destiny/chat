@@ -3,27 +3,10 @@
  * @fileOverview A sentiment analysis AI agent.
  *
  * - analyzeSentiment - A function that handles the sentiment analysis process.
- * - AnalyzeSentimentInput - The input type for the analyzeSentiment function.
- * - AnalyzeSentimentOutput - The return type for the analyzeSentiment function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const AnalyzeSentimentInputSchema = z.object({
-  text: z.string().describe('The text to analyze for sentiment.'),
-});
-export type AnalyzeSentimentInput = z.infer<typeof AnalyzeSentimentInputSchema>;
-
-const AnalyzeSentimentOutputSchema = z.object({
-  sentiment: z
-    .string()
-    .describe(
-      'The sentiment of the text. Possible values: positive, negative, neutral.'
-    ),
-  score: z.number().describe('The sentiment score of the text.'),
-});
-export type AnalyzeSentimentOutput = z.infer<typeof AnalyzeSentimentOutputSchema>;
+import { AnalyzeSentimentInputSchema, AnalyzeSentimentOutputSchema, type AnalyzeSentimentInput, type AnalyzeSentimentOutput } from '@/ai/flows/schemas';
 
 export async function analyzeSentiment(input: AnalyzeSentimentInput): Promise<AnalyzeSentimentOutput> {
   return analyzeSentimentFlow(input);

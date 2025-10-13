@@ -2,10 +2,10 @@
 
 import { analyzeSentiment } from '@/ai/flows/analyze-sentiment';
 import { chat } from '@/ai/flows/chat';
-import type { ChatMessage } from '@/ai/flows/chat';
 import { detectLanguage } from '@/ai/flows/detect-language';
 import { summarizeChatHistory } from '@/ai/flows/summarize-chat-history';
 import type { Message } from '@/lib/types';
+import type { ChatMessage } from '@/ai/flows/schemas';
 
 // This maps the frontend message role to the backend AI model role.
 const mapRole = (role: Message['role']): ChatMessage['role'] => {
