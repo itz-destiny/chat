@@ -13,12 +13,11 @@ const prompt = ai.definePrompt(
 Continue the following conversation.
 
 {{#each history}}
-{{#if (eq role 'user')}}
-User: {{{content}}}
-{{/if}}
-{{#if (eq role 'model')}}
-Assistant: {{{content}}}
-{{/if}}
+  {{#if (eq role 'user')}}
+    User: {{{content}}}
+  {{else if (eq role 'model')}}
+    Assistant: {{{content}}}
+  {{/if}}
 {{/each}}
 
 User: {{{message}}}
