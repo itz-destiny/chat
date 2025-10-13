@@ -15,10 +15,12 @@ const ChatInputSchema = z.object({
   history: ChatHistorySchema.describe('The conversation history.'),
   message: z.string().describe('The latest user message.'),
 });
+type ChatInput = z.infer<typeof ChatInputSchema>;
 
 const ChatOutputSchema = z.object({
   response: z.string().describe("The AI's response."),
 });
+type ChatOutput = z.infer<typeof ChatOutputSchema>;
 
 const prompt = ai.definePrompt(
   {
@@ -43,7 +45,7 @@ Assistant:`,
   }
 );
 
-export const chat = ai.defineFlow(
+const chatFlow = ai.defineFlow(
   {
     name: 'chatFlow',
     inputSchema: ChatInputSchema,
@@ -54,3 +56,7 @@ export const chat = ai.defineFlow(
     return output!;
   }
 );
+
+export async function chat(input: ChatInput): Promise<ChatOutput> {
+  return chatFlow(input);
+}
