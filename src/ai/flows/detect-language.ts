@@ -16,6 +16,7 @@ const prompt = ai.definePrompt({
   name: 'detectLanguagePrompt',
   input: {schema: DetectLanguageInputSchema},
   output: {schema: DetectLanguageOutputSchema},
+  model: 'googleai/gemini-pro',
   prompt: `You are an expert linguist. Please detect the language of the following text and respond with the language name.
 
 Text: {{{text}}}`,

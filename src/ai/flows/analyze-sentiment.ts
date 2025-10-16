@@ -16,6 +16,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeSentimentPrompt',
   input: {schema: AnalyzeSentimentInputSchema},
   output: {schema: AnalyzeSentimentOutputSchema},
+  model: 'googleai/gemini-pro',
   prompt: `You are a sentiment analysis expert. You will analyze the sentiment of the given text and provide a sentiment (positive, negative, or neutral) and a sentiment score between -1 and 1, where -1 is very negative and 1 is very positive.\n\nText: {{{text}}}`,
 });
 
