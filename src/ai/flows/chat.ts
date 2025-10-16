@@ -3,6 +3,10 @@
 import { ai } from '@/ai/genkit';
 import { ChatInputSchema, ChatOutputSchema, type ChatInput, type ChatOutput } from '@/ai/flows/schemas';
 
+export async function chat(input: ChatInput): Promise<ChatOutput> {
+  return chatFlow(input);
+}
+
 const prompt = ai.definePrompt(
   {
     name: 'chatPrompt',
@@ -32,7 +36,3 @@ const chatFlow = ai.defineFlow(
     return output!;
   }
 );
-
-export async function chat(input: ChatInput): Promise<ChatOutput> {
-  return chatFlow(input);
-}
