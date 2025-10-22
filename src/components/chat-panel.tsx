@@ -18,7 +18,7 @@ export function ChatPanel({ messages, isLoading, onSubmit }: ChatPanelProps) {
       <div className="mt-auto p-4 md:p-6">
         <ChatInput onSubmit={onSubmit} isLoading={isLoading} />
         <p className="text-center text-xs text-muted-foreground mt-2">
-          Chatty can make mistakes. Consider checking important information.
+          VibeChat can make mistakes. Consider checking important information.
         </p>
       </div>
     </div>

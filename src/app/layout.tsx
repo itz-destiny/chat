@@ -4,7 +4,7 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Chatty',
+  title: 'VibeChat',
   description: 'An AI Chat Bot built with Next.js and Firebase',
 };
 

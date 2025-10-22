@@ -18,7 +18,7 @@ export function ChatLayout() {
     {
       id: 'initial-message',
       role: 'assistant',
-      content: "Hi, I'm Chatty! How can I help you today?",
+      content: "Hi, I'm VibeChat! How can I help you today?",
     },
   ]);
   const [isLoading, setIsLoading] = React.useState(false);

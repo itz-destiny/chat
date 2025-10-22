@@ -13,7 +13,7 @@ const prompt = ai.definePrompt(
     input: { schema: ChatInputSchema },
     output: { schema: ChatOutputSchema },
     model: 'googleai/gemini-pro',
-    prompt: `You are Chatty, a friendly and helpful AI assistant. Your responses should be conversational and helpful.
+    prompt: `You are VibeChat, a friendly and helpful AI assistant. Your responses should be conversational and helpful.
 
 Continue the following conversation.
 

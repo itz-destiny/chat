@@ -86,7 +86,7 @@ export function AppSidebar({ messages }: SidebarContentProps) {
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <BookText className="size-5" />
           </div>
-          <span className="text-lg font-semibold text-foreground">Chatty</span>
+          <span className="text-lg font-semibold text-foreground">VibeChat</span>
         </div>
       </SidebarHeader>
       <Separator />
