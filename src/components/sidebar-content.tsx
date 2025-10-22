@@ -118,11 +118,11 @@ export function AppSidebar({ messages }: SidebarContentProps) {
       <SidebarFooter className="p-2">
         {isUserLoading ? (
           <div className="text-sm text-muted-foreground">Loading user...</div>
-        ) : user ? (
+        ) : user && !user.isAnonymous ? (
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <User className="size-5" />
-              <span className="text-sm font-medium">{user.email || 'Anonymous'}</span>
+              <span className="text-sm font-medium">{user.email || 'User'}</span>
             </div>
             <Button variant="ghost" size="sm" onClick={handleSignOut} className="justify-start">
               <LogOut className="mr-2 size-4" />
