@@ -1,8 +1,6 @@
 'use server';
 
-import { analyzeSentiment } from '@/ai/flows/analyze-sentiment';
 import { chat } from '@/ai/flows/chat';
-import { detectLanguage } from '@/ai/flows/detect-language';
 import { summarizeChatHistory } from '@/ai/flows/summarize-chat-history';
 import { trainModel } from '@/ai/flows/train-model';
 import type { Message } from '@/lib/types';
@@ -29,22 +27,19 @@ export async function sendMessageAction(
         } as const)
     );
 
-    const [chatResponse, sentimentResponse, languageResponse] = await Promise.all([
-      chat({ history: chatHistory, message: newMessage }),
-      analyzeSentiment({ text: newMessage }),
-      detectLanguage({ text: newMessage }),
-    ]);
+    const chatResponse = await chat({ history: chatHistory, message: newMessage });
 
     const botMessage: Message = {
       id: crypto.randomUUID(),
       role: 'assistant',
       content: chatResponse.response,
     };
-
+    
+    // The analysis is no longer performed, so we return a placeholder.
     const analysis = {
-      sentiment: sentimentResponse.sentiment,
-      score: sentimentResponse.score,
-      language: languageResponse.language,
+      sentiment: 'neutral',
+      score: 0,
+      language: 'unknown',
     };
 
     return { botMessage, analysis };

@@ -63,21 +63,6 @@ export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
                 )}
               >
                 {message.content}
-                {message.role === 'user' && message.analysis && (
-                  <div className="mt-2 flex items-center justify-end gap-2 border-t border-primary/20 pt-2">
-                     <TooltipProvider>
-                       <Tooltip>
-                         <TooltipTrigger asChild>
-                            <Badge variant="secondary" className="cursor-default capitalize">{message.analysis.sentiment}</Badge>
-                         </TooltipTrigger>
-                         <TooltipContent>
-                           <p>Sentiment Score: {message.analysis.score.toFixed(2)}</p>
-                         </TooltipContent>
-                       </Tooltip>
-                     </TooltipProvider>
-                    <Badge variant="secondary">{message.analysis.language}</Badge>
-                  </div>
-                )}
               </div>
               {message.role === 'user' && <ChatAvatar role="user" />}
             </motion.div>
