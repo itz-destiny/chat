@@ -9,6 +9,9 @@ import {
 } from '@/components/ui/sidebar';
 import type { Message } from '@/lib/types';
 import { ChatPanel } from './chat-panel';
+import { useFirebase } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { useRouter } from 'next/navigation';
 
 export function ChatLayout() {
   const [messages, setMessages] = React.useState<Message[]>([
@@ -19,8 +22,21 @@ export function ChatLayout() {
     },
   ]);
   const [isLoading, setIsLoading] = React.useState(false);
+  const { auth, user, isUserLoading } = useFirebase();
+  const router = useRouter();
+
+  React.useEffect(() => {
+    if (auth && !user && !isUserLoading) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [auth, user, isUserLoading]);
 
   const handleSendMessage = async (values: { message: string }) => {
+    if (!user) {
+      router.push('/signup');
+      return;
+    }
+
     const userMessage: Message = {
       id: crypto.randomUUID(),
       role: 'user',

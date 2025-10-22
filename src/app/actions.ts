@@ -4,6 +4,7 @@ import { analyzeSentiment } from '@/ai/flows/analyze-sentiment';
 import { chat } from '@/ai/flows/chat';
 import { detectLanguage } from '@/ai/flows/detect-language';
 import { summarizeChatHistory } from '@/ai/flows/summarize-chat-history';
+import { trainModel } from '@/ai/flows/train-model';
 import type { Message } from '@/lib/types';
 import type { ChatMessage } from '@/ai/flows/schemas';
 
@@ -68,5 +69,15 @@ export async function summarizeHistoryAction(
   } catch (error) {
     console.error('Error in summarizeHistoryAction:', error);
     throw new Error('Failed to summarize the chat history.');
+  }
+}
+
+export async function trainModelAction(modelName: string, dataset: string): Promise<string> {
+  try {
+    const result = await trainModel({ modelName, dataset });
+    return result.message;
+  } catch (error) {
+    console.error('Error in trainModelAction:', error);
+    throw new Error('Failed to train the model.');
   }
 }

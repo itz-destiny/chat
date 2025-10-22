@@ -1,7 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { BookText } from 'lucide-react';
+import Link from 'next/link';
+import { BookText, Bot, LogOut, User } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 import {
   Sidebar,
@@ -12,10 +14,12 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { summarizeHistoryAction } from '@/app/actions';
+import { summarizeHistoryAction, trainModelAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { Message } from '@/lib/types';
 import { Separator } from './ui/separator';
+import { useFirebase } from '@/firebase';
+import { Button } from './ui/button';
 
 interface SidebarContentProps {
   messages: Message[];
@@ -23,8 +27,10 @@ interface SidebarContentProps {
 
 export function AppSidebar({ messages }: SidebarContentProps) {
   const { toast } = useToast();
+  const { auth, user, isUserLoading } = useFirebase();
+  const router = useRouter();
   const [isSummarizing, setIsSummarizing] = React.useState(false);
-  const assistantMessages = messages.filter(m => m.role === 'assistant');
+  const [isTraining, setIsTraining] = React.useState(false);
 
   const handleSummarize = async () => {
     setIsSummarizing(true);
@@ -46,14 +52,41 @@ export function AppSidebar({ messages }: SidebarContentProps) {
     }
   };
 
+  const handleTrainModel = async () => {
+    setIsTraining(true);
+    try {
+      const result = await trainModelAction('AwesomeBot', 'Customer conversations');
+      toast({
+        title: 'Model Training',
+        description: result,
+        duration: 10000,
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to start model training.',
+      });
+    } finally {
+      setIsTraining(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    if (auth) {
+      await auth.signOut();
+      router.push('/login');
+    }
+  };
+
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <BookText className="size-5" />
-            </div>
-            <span className="text-lg font-semibold text-foreground">Chatty</span>
+          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <BookText className="size-5" />
+          </div>
+          <span className="text-lg font-semibold text-foreground">Chatty</span>
         </div>
       </SidebarHeader>
       <Separator />
@@ -66,18 +99,46 @@ export function AppSidebar({ messages }: SidebarContentProps) {
               tooltip="Summarize this conversation"
             >
               <BookText />
-              <span>
-                {isSummarizing ? 'Summarizing...' : 'Summarize History'}
-              </span>
+              <span>{isSummarizing ? 'Summarizing...' : 'Summarize History'}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={handleTrainModel}
+              disabled={isTraining}
+              tooltip="Train a new model (fake)"
+            >
+              <Bot />
+              <span>{isTraining ? 'Training...' : 'Train Fake Model'}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <Separator />
-      <SidebarFooter>
-        <p className="text-xs text-muted-foreground p-2">
-          © {new Date().getFullYear()} Chatty Inc.
-        </p>
+      <SidebarFooter className="p-2">
+        {isUserLoading ? (
+          <div className="text-sm text-muted-foreground">Loading user...</div>
+        ) : user ? (
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <User className="size-5" />
+              <span className="text-sm font-medium">{user.email || 'Anonymous'}</span>
+            </div>
+            <Button variant="ghost" size="sm" onClick={handleSignOut} className="justify-start">
+              <LogOut className="mr-2 size-4" />
+              Sign Out
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <Button asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );
