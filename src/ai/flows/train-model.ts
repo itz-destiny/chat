@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview A fake model training AI agent.
+ * @fileOverview A fake model training AI agent that learns from conversations.
  *
  * - trainModel - A function that handles the fake model training process.
  */
@@ -22,9 +22,11 @@ const trainModelFlow = ai.defineFlow(
     // Simulate a delay for training
     await new Promise(resolve => setTimeout(resolve, 2000));
 
+    const historyLength = input.chatHistory.split('\n').length;
+
     return {
       status: 'completed',
-      message: `Successfully "trained" the ${input.modelName} model on the ${input.dataset} dataset.`,
+      message: `Successfully "trained" the ${input.modelName} model on ${historyLength} messages from the conversation.`,
     };
   }
 );

@@ -55,7 +55,7 @@ export function AppSidebar({ messages }: SidebarContentProps) {
   const handleTrainModel = async () => {
     setIsTraining(true);
     try {
-      const result = await trainModelAction('AwesomeBot', 'Customer conversations');
+      const result = await trainModelAction(messages);
       toast({
         title: 'Model Training',
         description: result,
@@ -105,11 +105,11 @@ export function AppSidebar({ messages }: SidebarContentProps) {
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleTrainModel}
-              disabled={isTraining}
-              tooltip="Train a new model (fake)"
+              disabled={isTraining || messages.length <= 1}
+              tooltip="Train the model on this conversation"
             >
               <Bot />
-              <span>{isTraining ? 'Training...' : 'Train Fake Model'}</span>
+              <span>{isTraining ? 'Training...' : 'Train Model'}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -68,7 +68,7 @@ export type SummarizeChatHistoryOutput = z.infer<typeof SummarizeChatHistoryOutp
 // === Schemas for train-model.ts ===
 export const TrainModelInputSchema = z.object({
   modelName: z.string().describe('The name of the model to train.'),
-  dataset: z.string().describe('A description of the dataset to use for training.'),
+  chatHistory: z.string().describe('The conversation history to train on.'),
 });
 export type TrainModelInput = z.infer<typeof TrainModelInputSchema>;
 

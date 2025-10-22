@@ -72,9 +72,12 @@ export async function summarizeHistoryAction(
   }
 }
 
-export async function trainModelAction(modelName: string, dataset: string): Promise<string> {
+export async function trainModelAction(history: Message[]): Promise<string> {
   try {
-    const result = await trainModel({ modelName, dataset });
+    const chatHistory = history
+      .map((msg) => `${msg.role}: ${msg.content}`)
+      .join('\n');
+    const result = await trainModel({ modelName: 'AwesomeBot', chatHistory });
     return result.message;
   } catch (error) {
     console.error('Error in trainModelAction:', error);
